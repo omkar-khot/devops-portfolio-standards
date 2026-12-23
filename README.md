@@ -31,7 +31,7 @@ devops-portfolio-standards/
 
 ## Tested with
 
-The target is Ubuntu 26.04 LTS. "Authoring workspace" is a separate Linux environment used while writing the files.
+The target is Ubuntu 26.04 LTS. "Authoring workspace" is a separate Linux environment used while writing the files. `make lint` and `make scan` also passed in a GitHub Codespace on Ubuntu 24.04.5 LTS, where the Ubuntu packages are older: ShellCheck 0.9.0 and shfmt 3.8.0.
 
 | Tool | Version | Verified on | Status |
 |---|---|---|---|
@@ -46,10 +46,11 @@ The target is Ubuntu 26.04 LTS. "Authoring workspace" is a separate Linux enviro
 
 ## Install (Ubuntu)
 
-These steps were run on Ubuntu 26.04.1 LTS on 2026-12-23. Check each tool with `--version` and update the table above if the installed version differs.
+These steps were run on Ubuntu 26.04.1 LTS (laptop) and Ubuntu 24.04.5 LTS (a new GitHub Codespace) on 2026-12-23. The codespace run failed until `apt update` was added. Check each tool with `--version` and update the table above if the installed version differs.
 
 ```bash
-sudo apt install make git pipx shellcheck shfmt
+sudo apt update   # a new machine has no package list yet
+sudo apt install make git curl pipx shellcheck shfmt
 pipx install pre-commit==4.7.0
 pipx install yamllint==1.38.0
 pipx ensurepath   # puts ~/.local/bin on PATH; open a new terminal afterwards
@@ -103,7 +104,7 @@ A pass is exit code 0 from both.
 
 - The secret-leak lab has not been run on Ubuntu 26.04 yet.
 - This repo has no shell scripts, so ShellCheck and shfmt report "(no files to check)" here. That is expected, but in a repo with scripts it means the hook is misconfigured.
-- Local hooks use whatever tool version is installed, so versions can drift between machines.
+- Local hooks use whatever tool version is installed, so versions drift between machines. Example: ShellCheck is 0.11.0 on Ubuntu 26.04 and 0.9.0 on 24.04.
 - The gitleaks hook uses whatever version is installed.
 - No CI yet, so nothing enforces the hooks for people who skip them.
 

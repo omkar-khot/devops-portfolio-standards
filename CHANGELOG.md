@@ -25,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Shell hooks used `types_or: [sh, bash]`, which matches no `.sh` file, so ShellCheck and shfmt were silently skipped. Now `types: [shell]`.
 - `.editorconfig` sets `switch_case_indent`, so shfmt accepts indented `case` branches.
 - gitleaks runs through the `gitleaks-system` hook, so no Go download or build is needed.
+- Install steps run `apt update` first and install `curl`. Without the update, they failed on a new machine.
 
 ### Known issues
 - The secret-leak lab is not yet run on the target OS.
